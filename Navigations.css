@@ -1,0 +1,798 @@
+
+/* =========================================
+   ADHI PORTFOLIO - ULTIMATE GALAXY WORLD
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: white;
+  background: #02020d;
+  overflow-x: hidden;
+}
+
+/* =========================================
+   GALAXY MAIN BACKGROUND
+   ========================================= */
+
+.galaxy-background {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+
+  background:
+    radial-gradient(ellipse at 20% 20%, #40116d 0%, transparent 38%),
+    radial-gradient(ellipse at 80% 30%, #142b77 0%, transparent 40%),
+    radial-gradient(ellipse at 50% 90%, #4b125d 0%, transparent 45%),
+    radial-gradient(ellipse at center, #111039, #02020d 85%);
+
+  background-size: 200% 200%;
+
+  animation: galaxyBackground 20s ease-in-out infinite alternate;
+}
+
+@keyframes galaxyBackground {
+  0% {
+    background-position: 0% 0%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 100%;
+  }
+}
+
+/* =========================================
+   NEBULA CLOUDS
+   ========================================= */
+
+.nebula {
+  position: absolute;
+  width: 700px;
+  height: 400px;
+  border-radius: 50%;
+  filter: blur(85px);
+  opacity: 0.25;
+  animation: nebulaMove 18s ease-in-out infinite alternate;
+}
+
+.nebula-one {
+  background: #8b22dd;
+  top: 10%;
+  left: -200px;
+}
+
+.nebula-two {
+  background: #1268df;
+  bottom: 0;
+  right: -200px;
+  animation-delay: 4s;
+}
+
+@keyframes nebulaMove {
+  from {
+    transform: translate(0, 0) scale(0.8);
+  }
+
+  to {
+    transform: translate(180px, 100px) scale(1.3);
+  }
+}
+
+/* =========================================
+   TWINKLING STARS
+   ========================================= */
+
+.star-layer {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, white, transparent),
+    radial-gradient(2px 2px at 80px 120px, #8be9ff, transparent),
+    radial-gradient(2px 2px at 150px 70px, white, transparent),
+    radial-gradient(2px 2px at 250px 180px, #c4b5fd, transparent),
+    radial-gradient(2px 2px at 320px 50px, white, transparent),
+    radial-gradient(2px 2px at 420px 200px, #38bdf8, transparent),
+    radial-gradient(2px 2px at 500px 100px, white, transparent);
+
+  background-size: 550px 300px;
+  animation: starsTwinkle 3s ease-in-out infinite alternate;
+}
+
+.star-layer-two {
+  background-size: 350px 250px;
+  opacity: 0.6;
+  animation-delay: 1s;
+  transform: scale(1.2);
+}
+
+.star-layer-three {
+  background-size: 700px 400px;
+  opacity: 0.5;
+  animation-delay: 2s;
+}
+
+@keyframes starsTwinkle {
+  from {
+    opacity: 0.25;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   MULTIPLE SHOOTING STARS
+   ========================================= */
+
+.meteor-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.meteor {
+  position: absolute;
+
+  width: 180px;
+  height: 3px;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #38bdf8,
+    #ffffff
+  );
+
+  box-shadow:
+    0 0 8px #ffffff,
+    0 0 18px #38bdf8,
+    0 0 30px #818cf8;
+
+  transform: rotate(-35deg);
+
+  animation: meteorRun linear infinite;
+
+  opacity: 0;
+}
+
+@keyframes meteorRun {
+  0% {
+    transform: translate(-250px, -200px) rotate(-35deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  60% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(110vw, 100vh) rotate(-35deg);
+    opacity: 0;
+  }
+}
+
+/* =========================================
+   MOUSE FOLLOWING MOON
+   ========================================= */
+
+.moving-moon {
+  position: absolute;
+
+  width: 115px;
+  height: 115px;
+
+  margin-left: -57px;
+  margin-top: -57px;
+
+  border-radius: 50%;
+
+  z-index: 2;
+
+  background: radial-gradient(
+    circle at 35% 30%,
+    #ffffff,
+    #e7eaff 45%,
+    #aab8db 75%,
+    #6577aa
+  );
+
+  box-shadow:
+    0 0 15px white,
+    0 0 35px #b6d3ff,
+    0 0 65px #7199ff,
+    0 0 100px rgba(80, 120, 255, 0.5);
+
+  transition:
+    left 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    top 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  animation: moonFloat 4s ease-in-out infinite;
+}
+
+@keyframes moonFloat {
+  0%, 100% {
+    scale: 1;
+  }
+
+  50% {
+    scale: 1.08;
+  }
+}
+
+/* Moon craters */
+
+.moon-crater {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: rgba(90, 105, 145, 0.2);
+  box-shadow: inset 2px 3px 5px rgba(40, 50, 80, 0.3);
+}
+
+.crater-one {
+  width: 25px;
+  height: 25px;
+  top: 25px;
+  left: 25px;
+}
+
+.crater-two {
+  width: 15px;
+  height: 15px;
+  top: 65px;
+  left: 65px;
+}
+
+.crater-three {
+  width: 12px;
+  height: 12px;
+  top: 20px;
+  right: 20px;
+}
+
+/* =========================================
+   YELLOW THUNDER LIGHTNING
+   ========================================= */
+
+.thunder {
+  position: absolute;
+
+  width: 100px;
+  height: 300px;
+
+  background: linear-gradient(
+    180deg,
+    #fffde7,
+    #ffeb3b,
+    #ffc107,
+    transparent
+  );
+
+  clip-path: polygon(
+    55% 0,
+    100% 0,
+    52% 42%,
+    82% 42%,
+    10% 100%,
+    37% 55%,
+    5% 55%
+  );
+
+  filter:
+    drop-shadow(0 0 10px #ffeb3b)
+    drop-shadow(0 0 25px #ffc107);
+
+  opacity: 0;
+
+  animation: thunderStrike 9s infinite;
+}
+
+.thunder-one {
+  top: 0;
+  right: 15%;
+}
+
+.thunder-two {
+  top: 5%;
+  left: 25%;
+  transform: scale(0.7);
+  animation-delay: 3s;
+}
+
+.thunder-three {
+  top: 10%;
+  right: 45%;
+  transform: scale(0.5);
+  animation-delay: 6s;
+}
+
+@keyframes thunderStrike {
+  0%, 65%, 69%, 100% {
+    opacity: 0;
+  }
+
+  66% {
+    opacity: 1;
+  }
+
+  67% {
+    opacity: 0.1;
+  }
+
+  68% {
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   PAGE
+   ========================================= */
+
+.page {
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+
+/* =========================================
+   NAVBAR
+   ========================================= */
+
+.navbar {
+  position: relative;
+  z-index: 5;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 25px 8%;
+
+  background: rgba(5, 8, 30, 0.65);
+
+  backdrop-filter: blur(18px);
+
+  border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+
+  animation: navbarEnter 1s ease;
+}
+
+@keyframes navbarEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: 900;
+
+  background: linear-gradient(
+    90deg,
+    #38bdf8,
+    #a78bfa,
+    #ec4899
+  );
+
+  background-size: 200%;
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  animation: logoColor 4s linear infinite;
+}
+
+@keyframes logoColor {
+  to {
+    background-position: 200%;
+  }
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  color: #e0e7ff;
+  text-decoration: none;
+  transition: 0.4s;
+}
+
+.nav-links a:hover {
+  color: #38bdf8;
+  text-shadow: 0 0 15px #38bdf8;
+}
+
+/* =========================================
+   HOME CONTENT
+   ========================================= */
+
+.home-content {
+  min-height: 85vh;
+
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+
+  padding: 50px 8%;
+  gap: 40px;
+
+  position: relative;
+  z-index: 2;
+}
+
+.home-text {
+  max-width: 620px;
+  animation: textEnter 1.2s ease;
+}
+
+@keyframes textEnter {
+  from {
+    opacity: 0;
+    transform: translateX(-80px);
+    filter: blur(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+}
+
+.home-text h3 {
+  color: #38bdf8;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+}
+
+.home-text h1 {
+  font-size: clamp(38px, 5vw, 65px);
+  font-weight: 900;
+  margin-bottom: 15px;
+}
+
+.home-text h1 span {
+  background: linear-gradient(
+    90deg,
+    #38bdf8,
+    #818cf8,
+    #ec4899
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.home-text h2 {
+  color: #a5d8ff;
+  margin-bottom: 20px;
+}
+
+.home-text p {
+  color: #cbd5e1;
+  line-height: 2;
+}
+
+/* =========================================
+   PROFILE
+   ========================================= */
+
+.profile {
+  width: 250px;
+  height: 250px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  font-size: 100px;
+  font-weight: 900;
+
+  background: linear-gradient(
+    135deg,
+    #0ea5e9,
+    #6366f1,
+    #a855f7
+  );
+
+  border: 5px solid rgba(255,255,255,0.3);
+
+  box-shadow:
+    0 0 30px #38bdf8,
+    0 0 70px #6366f1;
+
+  animation: profileFloat 4s ease-in-out infinite;
+}
+
+@keyframes profileFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-25px);
+  }
+}
+
+/* =========================================
+   BUTTONS
+   ========================================= */
+
+button {
+  margin: 25px 10px 0 0;
+  padding: 14px 28px;
+
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 10px;
+
+  color: white;
+
+  background: linear-gradient(
+    120deg,
+    #0284c7,
+    #6366f1,
+    #9333ea
+  );
+
+  background-size: 200%;
+
+  font-family: inherit;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: 0.4s;
+}
+
+button:hover {
+  transform: translateY(-6px) scale(1.05);
+  background-position: right;
+  box-shadow: 0 10px 30px #6366f1;
+}
+
+/* =========================================
+   CONTENT CARDS
+   ========================================= */
+
+.content {
+  max-width: 950px;
+  margin: auto;
+
+  padding: 80px 25px;
+
+  text-align: center;
+
+  position: relative;
+  z-index: 2;
+
+  animation: contentEnter 1s ease;
+}
+
+@keyframes contentEnter {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.content h1 {
+  font-size: 45px;
+  margin-bottom: 35px;
+}
+
+.content h1 span {
+  color: #38bdf8;
+}
+
+.card {
+  padding: 40px;
+
+  text-align: left;
+
+  background: rgba(255,255,255,0.07);
+
+  backdrop-filter: blur(20px);
+
+  border: 1px solid rgba(56,189,248,0.3);
+
+  border-radius: 20px;
+
+  transition: 0.4s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  border-color: #38bdf8;
+
+  box-shadow:
+    0 15px 40px rgba(56,189,248,0.2);
+}
+
+.card h2 {
+  color: #38bdf8;
+  margin-bottom: 20px;
+}
+
+.card h3 {
+  margin-top: 15px;
+}
+
+.card p {
+  color: #cbd5e1;
+  line-height: 2;
+  margin-bottom: 12px;
+}
+
+/* =========================================
+   SKILLS
+   ========================================= */
+
+.skills-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.skill-card {
+  padding: 25px;
+
+  background: rgba(255,255,255,0.07);
+
+  border: 1px solid rgba(56,189,248,0.25);
+
+  border-radius: 15px;
+
+  transition: 0.4s;
+}
+
+.skill-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 10px 30px rgba(56,189,248,0.2);
+}
+
+.skill-card h3 {
+  margin-bottom: 15px;
+}
+
+.progress {
+  width: 100%;
+  height: 10px;
+
+  background: #263449;
+
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 85%;
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    #06b6d4,
+    #6366f1,
+    #ec4899
+  );
+
+  box-shadow: 0 0 15px #38bdf8;
+
+  animation: progressMove 2s ease;
+}
+
+@keyframes progressMove {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 85%;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+   ========================================= */
+
+@media (max-width: 700px) {
+
+  .navbar {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .home-content {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+
+  .home-text h1 {
+    font-size: 36px;
+  }
+
+  .profile {
+    width: 180px;
+    height: 180px;
+    font-size: 70px;
+  }
+
+  .skills-container {
+    grid-template-columns: 1fr;
+  }
+
+  .content h1 {
+    font-size: 34px;
+  }
+
+  .moving-moon {
+    width: 75px;
+    height: 75px;
+    margin-left: -37px;
+    margin-top: -37px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .galaxy-background,
+  .meteor,
+  .moving-moon,
+  .nebula,
+  .thunder,
+  .profile {
+    animation: none;
+  }
+}
